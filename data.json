@@ -92,6 +92,13 @@
         "tags": ["Google Sheet", "JavaScript"],
         "image": { "src": "assets/images/posyadd.jpeg", "alt": "Screenshot of the POS system web app" },
         "demo": "https://yadd-cafe.netlify.app/"
+      },
+      {
+        "title": "BAIC | Sungai Petani",
+        "description": "A landing page for BAIC Sungai Petani, Kedah.",
+        "tags": ["Astro JS"],
+        "image": { "src": "assets/images/baic.png", "alt": "Screenshot of the BAIC Sungai Petani landing page" },
+        "demo": "https://baic-yus.netlify.app/"
       }
     ],
     "contactLine": "",

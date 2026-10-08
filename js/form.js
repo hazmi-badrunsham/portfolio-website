@@ -267,14 +267,13 @@
         return;
       }
 
-      /* form-name is sent explicitly; skip the hidden field in the loop. */
-      var body = 'form-name=' + encodeURIComponent(FORM_NAME);
-      each(form.querySelectorAll('input[name], select[name], textarea[name]'), function (field) {
-        if (field.name === 'bot-field' || field.name === 'form-name') return;
-        if (field.disabled || field.type === 'submit') return;
-        body += '&' + encodeURIComponent(field.name) + '=' +
-          encodeURIComponent(field.value == null ? '' : field.value);
-      });
+      /* FormData applies the checked/selected rules for us, so each radio
+         group sends only its chosen option. Encoding via URLSearchParams
+         yields the x-www-form-urlencoded body Netlify expects. */
+      var payload = new FormData(form);
+      payload.delete('bot-field');
+      payload.set('form-name', FORM_NAME);
+      var body = new URLSearchParams(payload).toString();
 
       fetch('/', {
         method: 'POST',
