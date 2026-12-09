@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  var SECTION_IDS = ['about', 'experience', 'projects', 'freelance', 'skills', 'contact'];
+  var SECTION_IDS = ['about', 'experience', 'projects', 'freelance', 'contact'];
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var menu = null;

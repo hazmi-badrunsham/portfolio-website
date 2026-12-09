@@ -228,39 +228,6 @@
     setHTML('freelance-content', html);
   }
 
-  /* ---------- Skills & education ---------- */
-
-  function renderSkills(skills, education) {
-    var groups = skills.map(function (g) {
-      var chips = (g.items || []).map(function (item) {
-        return '<li class="chip">' + esc(item) + '</li>';
-      }).join('');
-      return (
-        '<div class="skill-group">' +
-          '<h3>' + esc(g.group) + '</h3>' +
-          '<ul class="chip-row">' + chips + '</ul>' +
-        '</div>'
-      );
-    }).join('');
-
-    var edu = '';
-    if (education) {
-      var eduChips = [education.period, education.gcpa, education.note]
-        .filter(Boolean)
-        .map(function (item) { return '<li class="chip">' + esc(item) + '</li>'; })
-        .join('');
-      edu =
-        '<div class="education">' +
-          '<h3 class="education-title">Education</h3>' +
-          '<p class="edu-inst">' + esc(education.institution) + '</p>' +
-          '<p class="edu-degree">' + esc(education.degree) + ' — ' + esc(education.field) + '</p>' +
-          '<ul class="chip-row">' + eduChips + '</ul>' +
-        '</div>';
-    }
-
-    setHTML('skills-content', groups + edu);
-  }
-
   /* ---------- Contact ---------- */
 
   function renderContact(profile, contact) {
@@ -302,7 +269,6 @@
     renderExperience(data.experience || []);
     renderProjects(data.projects || []);
     renderFreelance(data.freelance);
-    renderSkills(data.skills || [], data.education);
     renderContact(data.profile, data.contact);
     renderFooter(data);
   }

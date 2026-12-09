@@ -23,14 +23,25 @@
   },
 
   "experience": [
+     {
+      "company": "MCSB Systems Sdn. Bhd.",
+      "role": "Information Technology Application Support",
+      "type": "Contract",
+      "period": "November 2026 – Present",
+      "current": true,
+      "points": [
+        "Deployed at TF-AMD Microelectronics (Penang) Sdn. Bhd"
+      ]
+    },
     {
       "company": "Datum Clearmind Sdn. Bhd.",
       "role": "Application Support Developer",
       "type": "Part-Time",
-      "period": "September 2026 – Present",
-      "current": true,
+      "period": "September 2026 – December 2026",
+      "current": false,
       "points": [
-        "Just continued from my internship, now working part-time."
+        "Just continued from my internship, now working part-time.",
+        "Engineered REST API integrations connecting the in-house enterprise system with SQL Accounting."
       ]
     },
     {
@@ -98,7 +109,7 @@
         "description": "A landing page for BAIC Sungai Petani, Kedah.",
         "tags": ["Astro JS"],
         "image": { "src": "assets/images/baic.png", "alt": "Screenshot of the BAIC Sungai Petani landing page" },
-        "demo": "https://baic-yus.netlify.app/"
+        "demo": "https://www.edybaic.my/"
       }
     ],
     "contactLine": "",
@@ -107,22 +118,6 @@
     "ctaTitle": "Need a landing page for your business?",
     "ctaLabel": "Let's talk →",
     "ctaUrl": "/form"
-  },
-
-  "skills": [
-    { "group": "Languages", "items": ["C#", "JavaScript", "SQL", "Dart", "HTML", "CSS"] },
-    { "group": "Frameworks / Platforms", "items": [".NET", "Flutter", "SvelteKit", "Firebase"] },
-    { "group": "Tools", "items": ["Git", "GitLab", "GitHub", "PostgreSQL", "VS Code"] },
-    { "group": "Other", "items": ["Application Support", "SQL Reporting", "REST APIs", "Debugging", "Software Testing"] }
-  ],
-
-  "education": {
-    "institution": "International Islamic University Malaysia",
-    "degree": "Bachelor of Computer Science (Honours)",
-    "field": "Software Engineering",
-    "period": "",
-    "gcpa": "",
-    "note": ""
   },
 
   "contact": {
