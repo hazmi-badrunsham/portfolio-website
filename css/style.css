@@ -307,46 +307,12 @@ code {
   display: inline-flex;
 }
 
-.task-links {
-  display: flex;
-  align-items: center;
-  flex: 1;
-  gap: 4px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.task-links::-webkit-scrollbar {
-  display: none;
-}
-
-.task-link {
-  flex: none;
-  height: 36px;
-  padding: 0 12px;
-  font-family: inherit;
-  font-size: 13px;
-  color: var(--taskbar-text);
-  cursor: pointer;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  transition: background-color 0.12s ease;
-}
-
-.task-link:hover {
-  background: rgba(255, 255, 255, 0.14);
-}
-
-.task-link.active {
-  background: rgba(255, 255, 255, 0.18);
-  border-color: rgba(255, 255, 255, 0.28);
-}
 
 .taskbar-tray {
   display: flex;
   align-items: center;
   flex: none;
+  margin-left: auto;
   gap: 4px;
   padding-left: 8px;
   border-left: 1px solid rgba(255, 255, 255, 0.22);

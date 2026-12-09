@@ -126,26 +126,6 @@
     });
   }
 
-  /* Highlight the taskbar button of the section in view. */
-  function initScrollSpy() {
-    var links = Array.prototype.slice.call(document.querySelectorAll('.task-link'));
-    if (!('IntersectionObserver' in window) || links.length === 0) return;
-
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        links.forEach(function (link) {
-          link.classList.toggle('active', link.getAttribute('data-target') === entry.target.id);
-        });
-      });
-    }, { rootMargin: '-35% 0px -55% 0px' });
-
-    SECTION_IDS.forEach(function (id) {
-      var win = document.getElementById(id);
-      if (win) spy.observe(win);
-    });
-  }
-
   /* "Show more" toggle in the Freelance showcase. Rendered by renderer.js,
      so use delegation on #desktop. */
   function initWorksToggle() {
@@ -206,7 +186,6 @@
     initSectionLinks();
     initWindowControls();
     initActiveWindow();
-    initScrollSpy();
     initWorksToggle();
     initImageFallback();
     initClock();
