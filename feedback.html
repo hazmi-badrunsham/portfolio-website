@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Client Feedback — Hazmi Badrunsham</title>
+  <meta name="description" content="Share feedback about your experience working with Hazmi Badrunsham." />
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('xpfolio-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { /* storage unavailable */ }
+    })();
+  </script>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' rx='2' fill='%232456c4'/%3E%3Crect x='1' y='1' width='14' height='4.5' rx='2' fill='%231a44a6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/windows.css" />
+  <link rel="stylesheet" href="css/form.css" />
+</head>
+<body>
+  <a class="skip-link" href="#feedback-form">Skip to content</a>
+
+  <main class="form-page">
+    <div class="page-bar">
+      <a class="back-chip" href="/" aria-label="Back to portfolio">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3.5M7 4 3 8l4 4"/></svg>
+        <span class="back-label">Portfolio</span>
+      </a>
+      <span class="page-bar-spacer"></span>
+      <button type="button" class="tray-btn" id="theme-toggle" aria-label="Switch to dark mode"><span id="theme-icon"></span></button>
+    </div>
+
+    <section class="window" aria-labelledby="feedback-title">
+      <header class="titlebar">
+        <h1 class="window-title" id="feedback-title">
+          <span class="title-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.5A1.5 1.5 0 0 1 3.5 2h9A1.5 1.5 0 0 1 14 3.5v6a1.5 1.5 0 0 1-1.5 1.5H7l-4 3v-3.5A1.5 1.5 0 0 1 2 9z"/><path d="M5 5.5h6M5 8h4"/></svg></span>
+          Client Feedback Form
+        </h1>
+        <div class="window-controls">
+          <button type="button" class="win-btn" id="close-feedback" aria-label="Close and go back"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg></button>
+        </div>
+      </header>
+
+      <div class="window-body">
+        <p class="form-lede">Thank you for choosing my service! 😊</p>
+        <p class="form-lede">I'd appreciate a little feedback about your experience. Your comments will help me improve my services and serve you better.</p>
+
+        <p class="form-error" id="feedback-error" role="alert" hidden>Something went wrong sending your feedback. Please try again.</p>
+
+        <form id="feedback-form"
+              name="client-feedback"
+              method="POST"
+              action="/"
+              data-netlify="true"
+              netlify-honeypot="bot-field">
+          <p class="hp-field">
+            <label>Do not fill this out<input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label>
+          </p>
+          <input type="hidden" name="form-name" value="client-feedback">
+
+          <fieldset class="form-group">
+            <legend>1. What service did you receive?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="service" value="Website Development" required><span>Website Development</span></label>
+              <label class="choice"><input type="radio" name="service" value="POS / Sales Tracking System"><span>POS / Sales Tracking System</span></label>
+              <label class="choice"><input type="radio" name="service" value="Custom System / Automation"><span>Custom System / Automation</span></label>
+              <label class="choice"><input type="radio" name="service" value="Other"><span>Other</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-group">
+            <legend>2. How would you rate your overall experience?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="rating" value="5 - Excellent" required><span>⭐⭐⭐⭐⭐ Excellent</span></label>
+              <label class="choice"><input type="radio" name="rating" value="4 - Good"><span>⭐⭐⭐⭐ Good</span></label>
+              <label class="choice"><input type="radio" name="rating" value="3 - Average"><span>⭐⭐⭐ Average</span></label>
+              <label class="choice"><input type="radio" name="rating" value="2 - Below Average"><span>⭐⭐ Below Average</span></label>
+              <label class="choice"><input type="radio" name="rating" value="1 - Poor"><span>⭐ Poor</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-group">
+            <legend>3. Was the service delivered according to your expectations?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="met-expectations" value="Yes" required><span>Yes</span></label>
+              <label class="choice"><input type="radio" name="met-expectations" value="Partially"><span>Partially</span></label>
+              <label class="choice"><input type="radio" name="met-expectations" value="No"><span>No</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-group">
+            <legend>4. Was the communication and explanation clear throughout the process?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="clear-communication" value="Yes" required><span>Yes</span></label>
+              <label class="choice"><input type="radio" name="clear-communication" value="Somewhat"><span>Somewhat</span></label>
+              <label class="choice"><input type="radio" name="clear-communication" value="No"><span>No</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field form-group">
+            <label class="field-label" for="liked-most">5. What did you like most about the service?</label>
+            <textarea class="textarea" id="liked-most" name="liked-most"></textarea>
+          </div>
+
+          <div class="field form-group">
+            <label class="field-label" for="improvements">6. Is there anything I could improve?</label>
+            <textarea class="textarea" id="improvements" name="improvements"></textarea>
+          </div>
+
+          <fieldset class="form-group">
+            <legend>7. Would you recommend my service to others?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="recommend" value="Definitely" required><span>Definitely</span></label>
+              <label class="choice"><input type="radio" name="recommend" value="Maybe"><span>Maybe</span></label>
+              <label class="choice"><input type="radio" name="recommend" value="No"><span>No</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field form-group">
+            <label class="field-label" for="additional-comments">8. Any additional comments or suggestions?</label>
+            <textarea class="textarea" id="additional-comments" name="additional-comments"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-submit" id="feedback-submit">Send feedback</button>
+          </div>
+        </form>
+
+        <div class="success" id="feedback-success" hidden>
+          <span class="success-badge" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
+          </span>
+          <h2 tabindex="-1" id="feedback-success-title">Thank you for your time and support!</h2>
+          <p>Your feedback means a lot and helps me improve my work.</p>
+          <a class="btn" href="/">Back to portfolio</a>
+        </div>
+      </div>
+    </section>
+
+    <p class="site-footer">Built with Vanilla JS.</p>
+  </main>
+
+  <script src="js/theme.js"></script>
+  <script src="js/feedback.js"></script>
+</body>
+</html>
