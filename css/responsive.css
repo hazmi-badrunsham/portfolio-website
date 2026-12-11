@@ -130,6 +130,31 @@
     font-size: 19px;
   }
 
+  .task-list {
+    gap: 2px;
+    padding: 0 2px;
+  }
+
+  .task-list li {
+    flex: 0 0 36px;
+  }
+
+  .task-btn {
+    justify-content: center;
+    width: 36px;
+    min-width: 36px;
+    padding: 0;
+  }
+
+  .task-btn span {
+    display: none;
+  }
+
+  .taskbar-tray {
+    padding-right: 5px;
+    padding-left: 5px;
+  }
+
 }
 
 @media (max-width: 380px) {

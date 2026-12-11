@@ -1,12 +1,19 @@
 /* ============================================================
    navigation.js: start menu, desktop shortcuts,
-   window controls (minimize / close / restore), which window
-   is "active" and draggable desktop windows.
+   window controls (minimize / close / restore), taskbar windows,
+   and active-window state.
    ============================================================ */
 (function () {
   'use strict';
 
   var SECTION_IDS = ['about', 'services', 'projects', 'experience', 'contact'];
+  var TASKBAR_ICONS = {
+    about: 'i-user',
+    services: 'i-toolbox',
+    projects: 'i-folder',
+    experience: 'i-briefcase',
+    contact: 'i-mail'
+  };
   var menu, menuBtn;
 
   function $(id) { return document.getElementById(id); }
@@ -76,6 +83,7 @@
       btn.setAttribute('aria-pressed', String(minimized));
       btn.setAttribute('aria-label', (minimized ? 'Restore ' : 'Minimize ') + windowTitle(win));
     }
+    syncTaskbar();
   }
 
   function setActive(win) {
@@ -86,6 +94,59 @@
       win.classList.add('is-active');
       if (window.WindowDrag) window.WindowDrag.bringToFront(win);
     }
+    syncTaskbar();
+  }
+
+  function createTaskbarButton(win, list) {
+    var title = windowTitle(win);
+    var icon = TASKBAR_ICONS[win.id];
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'task-btn';
+    btn.setAttribute('data-target', win.id);
+    btn.setAttribute('aria-label', 'Show ' + title);
+    btn.title = title;
+    btn.innerHTML = '<svg class="icon-sm" aria-hidden="true"><use href="#' + icon + '"></use></svg><span></span>';
+    btn.querySelector('span').textContent = title;
+    btn.addEventListener('click', function () {
+      if (win.classList.contains('is-minimized')) {
+        setMinimized(win, false);
+        setActive(win);
+      } else if (win.classList.contains('is-active')) {
+        setMinimized(win, true);
+      } else {
+        setMinimized(win, false);
+        setActive(win);
+      }
+    });
+    list.appendChild(document.createElement('li')).appendChild(btn);
+    return btn;
+  }
+
+  function syncTaskbar() {
+    var list = $('task-list');
+    if (!list) return;
+
+    SECTION_IDS.forEach(function (id) {
+      var win = $(id);
+      if (!win) return;
+      var btn = list.querySelector('[data-target="' + id + '"]');
+
+      if (win.classList.contains('is-closed')) {
+        if (btn) btn.closest('li').remove();
+        return;
+      }
+
+      if (!btn) btn = createTaskbarButton(win, list);
+      var minimized = win.classList.contains('is-minimized');
+      var active = win.classList.contains('is-active') && !minimized;
+      btn.classList.toggle('is-active', active);
+      btn.classList.toggle('is-minimized', minimized);
+      btn.setAttribute('aria-pressed', String(active));
+      btn.setAttribute('aria-label', minimized ? 'Restore ' + windowTitle(win) : 'Show ' + windowTitle(win));
+    });
+
+    list.hidden = list.children.length === 0;
   }
 
   function goTo(id) {
@@ -130,6 +191,7 @@
       } else if (action === 'close') {
         win.classList.add('is-closed');
         win.classList.remove('is-active');
+        syncTaskbar();
         if (window.location.hash === '#' + win.id && history.replaceState) {
           history.replaceState(null, '', window.location.pathname + window.location.search);
         }

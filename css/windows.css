@@ -64,6 +64,7 @@
 /* ---------- Window frame ---------- */
 
 .window {
+  position: relative;
   display: flex;
   flex-direction: column;
   background: var(--surface);
@@ -105,6 +106,10 @@
 }
 
 .js .desktop > .window.is-closed {
+  display: none;
+}
+
+.js .desktop > .window.is-minimized {
   display: none;
 }
 
@@ -162,6 +167,28 @@
 
 .window .titlebar:active {
   cursor: grabbing;
+}
+
+.window-resize-handle {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  color: var(--text-muted);
+  cursor: nwse-resize;
+  background: transparent;
+  border: 0;
+  touch-action: none;
+}
+
+.window-resize-handle svg {
+  display: block;
+  pointer-events: none;
 }
 
 .window-title {
