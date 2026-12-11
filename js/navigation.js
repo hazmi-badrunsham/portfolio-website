@@ -1,56 +1,41 @@
 /* ============================================================
-   navigation.js — start menu, taskbar links, window controls
-   (minimize / close / restore), active-window state, scroll
-   spy, and the taskbar clock.
+   navigation.js: start menu, desktop shortcuts,
+   window controls (minimize / close / restore), which window
+   is "active" and draggable desktop windows.
    ============================================================ */
 (function () {
   'use strict';
 
-  var SECTION_IDS = ['about', 'experience', 'projects', 'freelance', 'contact'];
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SECTION_IDS = ['about', 'services', 'projects', 'experience', 'contact'];
+  var menu, menuBtn;
 
-  var menu = null;
-  var menuBtn = null;
+  function $(id) { return document.getElementById(id); }
+
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+
+  /* ---------- Start menu ---------- */
 
   function openMenu(open) {
     menu.hidden = !open;
     menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.classList.toggle('open', open);
-  }
-
-  function windowTitle(win) {
-    var t = win.querySelector('.window-title');
-    return t ? t.textContent.trim() : 'window';
-  }
-
-  function setMinimized(win, btn, minimized) {
-    win.classList.toggle('minimized', minimized);
-    btn.setAttribute('aria-pressed', String(minimized));
-    btn.setAttribute('aria-label', (minimized ? 'Restore ' : 'Minimize ') + windowTitle(win) + ' window');
-  }
-
-  /* Only one "active" window at a time, like a real desktop. */
-  function setActiveWindow(win) {
-    document.querySelectorAll('.window.active').forEach(function (w) {
-      if (w !== win) w.classList.remove('active');
-    });
-    if (win && !win.classList.contains('closed')) win.classList.add('active');
+    if (open) {
+      var first = menu.querySelector('.start-item');
+      if (first) first.focus({ preventScroll: true });
+    }
   }
 
   function initStartMenu() {
-    menu = document.getElementById('start-menu');
-    menuBtn = document.getElementById('start-btn');
+    menu = $('start-menu');
+    menuBtn = $('start-btn');
+    if (!menu || !menuBtn) return;
 
     menuBtn.addEventListener('click', function (e) {
       e.stopPropagation();
       openMenu(menu.hidden);
     });
 
-    // Close when clicking anywhere outside the menu or the start button.
     document.addEventListener('pointerdown', function (e) {
-      if (!menu.hidden && !menu.contains(e.target) && !menuBtn.contains(e.target)) {
-        openMenu(false);
-      }
+      if (!menu.hidden && !menu.contains(e.target) && !menuBtn.contains(e.target)) openMenu(false);
     });
 
     document.addEventListener('keydown', function (e) {
@@ -60,38 +45,77 @@
       }
     });
 
-    document.getElementById('restore-all').addEventListener('click', function () {
-      SECTION_IDS.forEach(function (id) {
-        var win = document.getElementById(id);
-        if (win) win.classList.remove('closed', 'minimized');
+    var restore = $('restore-all');
+    if (restore) {
+      restore.addEventListener('click', function () {
+        SECTION_IDS.forEach(function (id) {
+          var win = $(id);
+          if (win) {
+            win.classList.remove('is-closed');
+            setMinimized(win, false);
+            if (window.WindowDrag) window.WindowDrag.position(win);
+            setActive(win);
+          }
+        });
+        openMenu(false);
       });
-      document.querySelectorAll('.win-btn[data-action="minimize"]').forEach(function (btn) {
-        btn.setAttribute('aria-pressed', 'false');
-      });
-      openMenu(false);
-    });
+    }
   }
 
-  function initSectionLinks() {
-    document.querySelectorAll('[data-target]').forEach(function (el) {
-      el.addEventListener('click', function () {
-        var win = document.getElementById(el.getAttribute('data-target'));
-        if (!win) return;
-        win.classList.remove('closed'); // reopen if it was closed
-        setActiveWindow(win);
-        openMenu(false);
-        win.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-        win.focus({ preventScroll: true });
+  /* ---------- Windows ---------- */
+
+  function windowTitle(win) {
+    var t = win.querySelector('.window-title');
+    return t ? t.textContent.trim() : 'window';
+  }
+
+  function setMinimized(win, minimized) {
+    win.classList.toggle('is-minimized', minimized);
+    var btn = win.querySelector('.win-btn[data-action="minimize"]');
+    if (btn) {
+      btn.setAttribute('aria-pressed', String(minimized));
+      btn.setAttribute('aria-label', (minimized ? 'Restore ' : 'Minimize ') + windowTitle(win));
+    }
+  }
+
+  function setActive(win) {
+    each(document.querySelectorAll('.window.is-active'), function (w) {
+      if (w !== win) w.classList.remove('is-active');
+    });
+    if (win) {
+      win.classList.add('is-active');
+      if (window.WindowDrag) window.WindowDrag.bringToFront(win);
+    }
+  }
+
+  function goTo(id) {
+    var win = $(id);
+    if (!win) return;
+    win.classList.remove('is-closed');
+    setMinimized(win, false);
+    if (window.WindowDrag) window.WindowDrag.position(win);
+    setActive(win);
+    if (menu && !menu.hidden) openMenu(false);
+    win.focus({ preventScroll: true });
+  }
+
+  function initTargets() {
+    each(document.querySelectorAll('[data-target]'), function (el) {
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        var id = el.getAttribute('data-target');
+        goTo(id);
+        if (history.replaceState) history.replaceState(null, '', '#' + id);
       });
     });
   }
 
   function initWindowControls() {
-    var desktop = document.getElementById('desktop');
+    var desktop = $('desktop');
+    if (!desktop) return;
 
-    // Make windows focusable so navigation can move focus to them.
     SECTION_IDS.forEach(function (id) {
-      var win = document.getElementById(id);
+      var win = $(id);
       if (win) win.setAttribute('tabindex', '-1');
     });
 
@@ -102,93 +126,57 @@
       if (!win) return;
       var action = btn.getAttribute('data-action');
       if (action === 'minimize') {
-        setMinimized(win, btn, !win.classList.contains('minimized'));
+        setMinimized(win, !win.classList.contains('is-minimized'));
       } else if (action === 'close') {
-        win.classList.add('closed');
-        win.classList.remove('active');
+        win.classList.add('is-closed');
+        win.classList.remove('is-active');
+        if (window.location.hash === '#' + win.id && history.replaceState) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
       }
     });
 
-    // Double-clicking a title bar toggles minimize, like a real window.
+    // Double-click a title bar to minimize/restore.
     desktop.addEventListener('dblclick', function (e) {
       var bar = e.target.closest('.titlebar');
       if (!bar || e.target.closest('.win-btn')) return;
       var win = bar.closest('.window');
-      var btn = win.querySelector('.win-btn[data-action="minimize"]');
-      if (btn) setMinimized(win, btn, !win.classList.contains('minimized'));
+      if (win) setMinimized(win, !win.classList.contains('is-minimized'));
     });
-  }
 
-  function initActiveWindow() {
-    document.addEventListener('pointerdown', function (e) {
+    // Clicking inside a window makes it active.
+    desktop.addEventListener('pointerdown', function (e) {
       var win = e.target.closest('.window');
-      if (win) setActiveWindow(win);
+      if (win) setActive(win);
     });
   }
 
-  /* "Show more" toggle in the Freelance showcase. Rendered by renderer.js,
-     so use delegation on #desktop. */
-  function initWorksToggle() {
-    document.getElementById('desktop').addEventListener('click', function (e) {
-      var btn = e.target.closest('#works-toggle');
-      if (!btn) return;
-      var panel = document.getElementById(btn.getAttribute('aria-controls'));
-      if (!panel) return;
-      var open = panel.hidden;
-      panel.hidden = !open;
-      btn.setAttribute('aria-expanded', String(open));
-      btn.textContent = open
-        ? (window.WORKS_TOGGLE_LABELS && window.WORKS_TOGGLE_LABELS.less) || 'Show less'
-        : (window.WORKS_TOGGLE_LABELS && window.WORKS_TOGGLE_LABELS.more) || 'Show more';
-      if (open && !reduceMotion) {
-        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-    });
-  }
-
-  /* If a content image is missing, swap its frame for a tidy placeholder
-     tile instead of a broken-image icon. Delegated via capture so it also
-     catches lazy-loaded images. */
-  function initImageFallback() {
-    document.addEventListener('error', function (e) {
-      var img = e.target;
-      if (!(img instanceof HTMLImageElement)) return;
-      if (img.hasAttribute('data-avatar-img')) {
-        var avatar = img.closest('.hero-avatar');
-        if (avatar) avatar.parentNode.removeChild(avatar);
-      } else if (img.hasAttribute('data-media-img')) {
-        var frame = img.closest('[data-media]');
-        if (frame) {
-          frame.classList.add('media-missing');
-          frame.removeChild(img);
-          frame.setAttribute('role', 'img');
-        }
-      }
-    }, true);
+  function init() {
+    var desktop = $('desktop');
+    if (desktop) desktop.classList.add('has-focus');
+    initStartMenu();
+    initTargets();
+    initWindowControls();
+    initClock();
+    var initialTarget = window.location.hash.slice(1);
+    if (SECTION_IDS.indexOf(initialTarget) !== -1) goTo(initialTarget);
   }
 
   function initClock() {
-    var clock = document.getElementById('clock');
+    var clock = $('clock');
     if (!clock) return;
+
     function tick() {
       var now = new Date();
       clock.textContent = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
       clock.title = now.toLocaleDateString('en-US', {
         weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
       });
+      clock.dateTime = now.toISOString();
     }
-    tick();
-    window.setInterval(tick, 1000);
-  }
 
-  function init() {
-    initStartMenu();
-    initSectionLinks();
-    initWindowControls();
-    initActiveWindow();
-    initWorksToggle();
-    initImageFallback();
-    initClock();
+    tick();
+    window.setInterval(tick, 15000);
   }
 
   window.Navigation = { init: init };

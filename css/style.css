@@ -1,60 +1,91 @@
 /* ============================================================
-   style.css — theme variables, base styles, taskbar, start menu
+   style.css: XP "Luna" theme tokens, wallpaper, base, buttons,
+   taskbar, start menu. Shared by every page.
    ============================================================ */
 
-/* ---------- Theme variables ---------- */
+/* ---------- Theme tokens ---------- */
 
 :root {
-  --bg: #dde6f2;
-  --bg-glow: rgba(255, 255, 255, 0.55);
-  --window-bg: #f5f8fc;
-  --body-bg: #ffffff;
-  --text: #1d2733;
-  --text-muted: #56637a;
-  --accent: #2456c4;
-  --accent-strong: #1a44a6;
-  --link: #2456c4;
-  --border: #b7c4d8;
-  --border-strong: #8ba3c7;
-  --chip-bg: #e6edf8;
-  --chip-border: #c3d2ea;
-  --shadow: rgba(23, 52, 102, 0.16);
-  --shadow-strong: rgba(23, 52, 102, 0.28);
-  --titlebar-from: #3165cc;
-  --titlebar-to: #5a96e6;
+  --font: Tahoma, "Segoe UI", Verdana, system-ui, -apple-system, sans-serif;
+  --font-mono: "Lucida Console", ui-monospace, Consolas, "Courier New", monospace;
+
+  --text: #1b1b1b;
+  --text-muted: #535353;
+  --link: #0b49c6;
+  --link-hover: #e06c00;
+
+  --surface: #ece9d8;          /* classic XP window grey-beige */
+  --panel: #ffffff;            /* white panes inside windows */
+  --panel-border: #d0d0bf;
+  --groupbox: #d0d0bf;
+  --legend: #0046d5;
+  --input-border: #7f9db9;
+  --chip-bg: #f6f5ee;
+
+  --frame: #0831d9;
+  --frame-inactive: #7a96df;
+  --titlebar: linear-gradient(180deg, #0997ff 0%, #0058ee 6%, #0052e5 12%, #0055eb 50%, #005bf5 66%, #026afe 76%, #0062ef 86%, #0052d6 92%, #0040ab 96%, #003092 100%);
+  --titlebar-inactive: linear-gradient(180deg, #a6b8f0 0%, #7b99e1 8%, #7b99e1 70%, #6f8fd8 100%);
   --titlebar-text: #ffffff;
-  --taskbar-bg: linear-gradient(180deg, #3d74d6 0%, #2a5cc0 55%, #2252ae 100%);
-  --taskbar-text: #eef3ff;
-  --menu-bg: #f4f7fc;
-  --focus-ring: #e58a00;
-  --radius: 8px;
-  --taskbar-h: 48px;
-  --font-mono: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+
+  --taskbar: linear-gradient(180deg, #1f2f86 0, #3165c4 3%, #3682e5 6%, #4490e6 10%, #3883e5 12%, #2b71e0 15%, #2663da 18%, #235bd6 20%, #2157d6 38%, #245ddb 54%, #2562df 86%, #245fdc 89%, #2158d4 92%, #1d4ec0 95%, #1941a5 98%);
+  --tray: linear-gradient(180deg, #0c59b9 1%, #139ee9 6%, #18b5f2 10%, #139beb 14%, #1290e8 19%, #0d8dea 63%, #0d9ff1 81%, #0f9eed 88%, #119be9 91%, #1392e2 94%, #137ed7 97%, #095bc9 100%);
+  --start: linear-gradient(180deg, #3c8f3c 0%, #5dc35d 8%, #4cb34c 30%, #3ba13b 60%, #2f8a2f 92%, #26752a 100%);
+
+  --btn-face: linear-gradient(180deg, #ffffff 0%, #ecebe6 86%, #d6d0c5 100%);
+  --btn-border: #003c74;
+  --btn-hover: inset -1px 1px #fff0cf, inset 1px 2px #fdd889, inset -2px 2px #fbc761, inset 2px -2px #e5a01a;
+
+  --shadow: rgba(0, 0, 0, 0.28);
+  --focus: #e58a00;
+
+  --sky-1: #2a64c9;
+  --sky-2: #4f8fe6;
+  --sky-3: #8cc0f5;
+  --sky-4: #c4e1fb;
+  --hill-1: #6bb83c;
+  --hill-2: #4c9a2a;
+  --hill-3: #3f8a22;
+  --cloud: rgba(255, 255, 255, 0.75);
+
+  --taskbar-h: 42px;
+  --radius-top: 8px;
 }
 
 [data-theme="dark"] {
-  --bg: #0c1016;
-  --bg-glow: rgba(90, 130, 200, 0.07);
-  --window-bg: #151b25;
-  --body-bg: #1a212d;
-  --text: #dde3ec;
-  --text-muted: #8b96a8;
-  --accent: #6aa2f0;
-  --accent-strong: #8bb8f7;
-  --link: #7db0f5;
-  --border: #2c3648;
-  --border-strong: #3e4c66;
-  --chip-bg: #202b3d;
-  --chip-border: #364a68;
-  --shadow: rgba(0, 0, 0, 0.45);
-  --shadow-strong: rgba(0, 0, 0, 0.6);
-  --titlebar-from: #1d3f73;
-  --titlebar-to: #2c5ea3;
-  --titlebar-text: #e6edfb;
-  --taskbar-bg: linear-gradient(180deg, #1b2330 0%, #12181f 100%);
-  --taskbar-text: #c9d4e6;
-  --menu-bg: #151c27;
-  --focus-ring: #f0a93e;
+  --text: #e9e9e9;
+  --text-muted: #a8adb7;
+  --link: #8ab4ff;
+  --link-hover: #ffb35c;
+
+  --surface: #26292f;
+  --panel: #1c1e23;
+  --panel-border: #3a3e47;
+  --groupbox: #454a55;
+  --legend: #8ab4ff;
+  --input-border: #56627a;
+  --chip-bg: #2d3139;
+
+  --frame: #17306f;
+  --frame-inactive: #2c3a5c;
+  --titlebar: linear-gradient(180deg, #2c5fb8 0%, #173f94 8%, #133a8a 50%, #17429a 76%, #12347c 92%, #0b2560 100%);
+  --titlebar-inactive: linear-gradient(180deg, #45557a 0%, #364566 10%, #34425f 100%);
+  --titlebar-text: #eef3ff;
+
+  --btn-face: linear-gradient(180deg, #3a3f48 0%, #30343c 86%, #262a31 100%);
+  --btn-border: #5b6a86;
+  --btn-hover: inset 0 0 0 1px #e5a01a;
+
+  --shadow: rgba(0, 0, 0, 0.55);
+
+  --sky-1: #050b1f;
+  --sky-2: #0d1c45;
+  --sky-3: #1b336b;
+  --sky-4: #2a4680;
+  --hill-1: #22471b;
+  --hill-2: #1a3a15;
+  --hill-3: #12290f;
+  --cloud: rgba(180, 200, 255, 0.10);
 }
 
 /* ---------- Reset & base ---------- */
@@ -65,23 +96,47 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  padding-bottom: var(--taskbar-h);
-  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: calc(var(--taskbar-h) + env(safe-area-inset-bottom, 0px));
+  font-family: var(--font);
   font-size: 15px;
   line-height: 1.6;
   color: var(--text);
-  background-color: var(--bg);
-  background-image: radial-gradient(1000px 480px at 50% -10%, var(--bg-glow), transparent 65%);
-  transition: background-color 0.25s ease, color 0.25s ease;
+  background: var(--sky-2);
+  -webkit-tap-highlight-color: transparent;
 }
 
-h1, h2, h3, h4, p, ul, blockquote {
+/* "Bliss"-style wallpaper drawn in CSS. On a fixed pseudo-element so it
+   doesn't jank on mobile the way background-attachment: fixed does. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(130% 42% at 22% 102%, var(--hill-1) 0%, var(--hill-2) 62%, transparent 62.4%),
+    radial-gradient(120% 38% at 92% 104%, var(--hill-2) 0%, var(--hill-3) 62%, transparent 62.4%),
+    radial-gradient(26% 7% at 18% 20%, var(--cloud), transparent 70%),
+    radial-gradient(22% 6% at 30% 24%, var(--cloud), transparent 70%),
+    radial-gradient(28% 7% at 74% 14%, var(--cloud), transparent 70%),
+    radial-gradient(34% 8% at 58% 36%, var(--cloud), transparent 72%),
+    linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 28%, var(--sky-3) 56%, var(--sky-4) 74%);
+}
+
+h1, h2, h3, h4, p, ul, ol, blockquote, figure {
   margin-top: 0;
 }
 
@@ -89,163 +144,135 @@ img, svg {
   max-width: 100%;
 }
 
+img {
+  height: auto;
+}
+
 a {
   color: var(--link);
+  text-underline-offset: 2px;
 }
 
 a:hover {
-  color: var(--accent-strong);
-}
-
-code {
-  font-family: var(--font-mono);
-  font-size: 0.92em;
-  background: var(--chip-bg);
-  border: 1px solid var(--chip-border);
-  border-radius: 4px;
-  padding: 1px 5px;
+  color: var(--link-hover);
 }
 
 ::selection {
-  background: var(--accent);
   color: #fff;
-}
-
-[data-theme="dark"] ::selection {
-  color: #0c1016;
+  background: #316ac5;
 }
 
 :focus-visible {
-  outline: 2px solid var(--focus-ring);
+  outline: 2px dotted var(--focus);
   outline-offset: 2px;
-  border-radius: 3px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .skip-link {
   position: fixed;
-  top: -48px;
+  top: -60px;
   left: 12px;
-  z-index: 200;
+  z-index: 300;
   padding: 8px 14px;
-  font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   color: #fff;
-  background: var(--accent);
-  border-radius: 6px;
+  background: #0b49c6;
+  border-radius: 4px;
   text-decoration: none;
-  transition: top 0.15s ease;
 }
 
 .skip-link:focus {
   top: 12px;
 }
 
-/* ---------- Desktop layout ---------- */
-
-.desktop {
-  max-width: 880px;
-  margin: 0 auto;
-  padding: 52px 24px 40px;
-  display: flex;
-  flex-direction: column;
-  gap: 34px;
+.icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
 }
 
-.site-footer {
-  margin: 6px 0 0;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-muted);
+.icon-sm {
+  flex: none;
+  width: 16px;
+  height: 16px;
 }
 
-.noscript-note {
-  padding: 20px;
-  text-align: center;
-  color: var(--text-muted);
-}
-
-/* ---------- Buttons & chips ---------- */
+/* ---------- XP buttons ---------- */
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
-  padding: 8px 15px;
+  min-height: 36px;
+  padding: 6px 16px;
   font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.2;
   color: var(--text);
   text-decoration: none;
   cursor: pointer;
-  background: var(--body-bg);
-  border: 1px solid var(--border-strong);
-  border-radius: 6px;
-  box-shadow: 0 1px 0 var(--border), 0 2px 4px var(--shadow);
-  transition: transform 0.12s ease, border-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+  background: var(--btn-face);
+  border: 1px solid var(--btn-border);
+  border-radius: 3px;
+  box-shadow: inset 0 -1px rgba(0, 0, 0, 0.06);
 }
 
 .btn:hover {
-  border-color: var(--accent);
-  color: var(--accent-strong);
-  transform: translateY(-1px);
+  color: var(--text);
+  box-shadow: var(--btn-hover);
 }
 
 .btn:active {
-  transform: translateY(0);
+  background: linear-gradient(180deg, #cdcac3 0%, #e3e3db 8%, #e5e5de 94%, #f2f2f1 100%);
   box-shadow: none;
 }
 
+[data-theme="dark"] .btn:active {
+  background: #24272d;
+}
+
+.btn:focus-visible {
+  outline: 1px dotted var(--text);
+  outline-offset: -4px;
+}
+
+.btn .icon-sm {
+  width: 16px;
+  height: 16px;
+}
+
+/* Primary call-to-action: borrows the green "start" button look. */
 .btn-primary {
+  font-weight: 700;
   color: #fff;
-  background: linear-gradient(180deg, var(--titlebar-to), var(--titlebar-from));
-  border-color: var(--titlebar-from);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+  background: var(--start);
+  border-color: #1d5e1d;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.35);
 }
 
 .btn-primary:hover {
   color: #fff;
-  border-color: var(--titlebar-from);
-  filter: brightness(1.07);
+  filter: brightness(1.08);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.35), 0 0 0 1px #fbc761;
 }
 
-.btn .icon {
-  flex: none;
+.btn-primary:active {
+  background: var(--start);
+  filter: brightness(0.92);
 }
 
-.chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 12px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.chip {
-  padding: 3px 11px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  white-space: nowrap;
-  color: var(--text);
-  background: var(--chip-bg);
-  border: 1px solid var(--chip-border);
-  border-radius: 999px;
-}
-
-.text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--link);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-}
-
-.text-link:hover {
-  border-bottom-color: currentColor;
+.btn-primary:focus-visible {
+  outline-color: #fff;
 }
 
 /* ---------- Taskbar ---------- */
@@ -257,18 +284,16 @@ code {
   left: 0;
   z-index: 100;
   display: flex;
-  align-items: center;
-  gap: 8px;
-  height: var(--taskbar-h);
-  padding: 6px 10px;
-  background: var(--taskbar-bg);
-  border-top: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.18);
+  align-items: stretch;
+  gap: 6px;
+  height: calc(var(--taskbar-h) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--taskbar);
+  box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.25);
 }
 
 [data-theme="dark"] .taskbar {
-  border-top-color: var(--border-strong);
-  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.4);
+  filter: saturate(0.6) brightness(0.62);
 }
 
 .start-btn {
@@ -276,50 +301,33 @@ code {
   align-items: center;
   flex: none;
   gap: 7px;
-  height: 36px;
-  padding: 0 14px 0 10px;
-  font-family: inherit;
-  font-size: 14px;
+  padding: 0 22px 2px 12px;
+  font-family: "Franklin Gothic Medium", "Trebuchet MS", var(--font);
+  font-size: 20px;
   font-style: italic;
   font-weight: 700;
   letter-spacing: 0.01em;
   color: #fff;
   cursor: pointer;
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
-  background: linear-gradient(180deg, #4cb85f 0%, #2f9e44 55%, #26873a 100%);
-  border: 1px solid rgba(0, 0, 0, 0.25);
-  border-radius: 7px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 3px rgba(0, 0, 0, 0.25);
-  transition: filter 0.12s ease;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.55);
+  background: var(--start);
+  border: 0;
+  border-radius: 0 12px 12px 0;
+  box-shadow: inset -2px 0 3px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.4), 2px 0 3px rgba(0, 0, 0, 0.25);
 }
 
 .start-btn:hover {
-  filter: brightness(1.07);
+  filter: brightness(1.1);
 }
 
-.start-btn:active,
-.start-btn.open {
-  filter: brightness(0.93);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+.start-btn[aria-expanded="true"] {
+  filter: brightness(0.88);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
 }
 
 .start-btn .flag {
   display: inline-flex;
-}
-
-
-.taskbar-tray {
-  display: flex;
-  align-items: center;
-  flex: none;
-  margin-left: auto;
-  gap: 4px;
-  padding-left: 8px;
-  border-left: 1px solid rgba(255, 255, 255, 0.22);
-}
-
-[data-theme="dark"] .taskbar-tray {
-  border-left-color: var(--border-strong);
+  filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.4));
 }
 
 .tray-btn {
@@ -327,163 +335,233 @@ code {
   place-items: center;
   width: 34px;
   height: 34px;
-  color: var(--taskbar-text);
+  padding: 0;
+  color: #fff;
   cursor: pointer;
   background: transparent;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  transition: background-color 0.12s ease;
+  border: 0;
+  border-radius: 3px;
 }
 
 .tray-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.taskbar-tray {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 2px;
+  margin-left: auto;
+  padding: 0 10px 0 8px;
+  background: var(--tray);
+  border-left: 1px solid #1042af;
+  box-shadow: inset 1px 0 1px #18bbff;
 }
 
 .clock {
-  min-width: 62px;
-  padding: 0 6px;
+  min-width: 64px;
+  padding: 0 4px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 12.5px;
   text-align: center;
-  color: var(--taskbar-text);
+  color: #fff;
+  white-space: nowrap;
 }
 
 /* ---------- Start menu ---------- */
 
 .start-menu {
   position: fixed;
-  bottom: calc(var(--taskbar-h) + 8px);
-  left: 10px;
+  bottom: calc(var(--taskbar-h) + env(safe-area-inset-bottom, 0px));
+  left: 0;
   z-index: 99;
-  width: 254px;
-  overflow: hidden;
-  background: var(--menu-bg);
-  border: 1px solid var(--border-strong);
-  border-radius: 10px;
-  box-shadow: 0 12px 32px var(--shadow-strong);
+  width: min(420px, 100vw);
+  max-height: calc(100dvh - var(--taskbar-h) - 12px);
+  overflow: auto;
+  background: #fff;
+  border: 2px solid #1854c2;
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  box-shadow: 3px -2px 12px rgba(0, 0, 0, 0.4);
+  animation: menu-pop 0.12s ease-out;
 }
 
-.start-menu:not([hidden]) {
-  animation: menu-pop 0.14s ease-out;
+[data-theme="dark"] .start-menu {
+  background: var(--panel);
+  border-color: var(--frame);
 }
 
 @keyframes menu-pop {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
 }
 
 .start-menu-header {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 14px;
-  color: var(--titlebar-text);
-  background: linear-gradient(90deg, var(--titlebar-from), var(--titlebar-to));
+  padding: 8px 10px;
+  color: #fff;
+  background: linear-gradient(180deg, #1868ce 0%, #0e60cb 12%, #0e60cb 20%, #1164cf 32%, #1667cf 33%, #1b6cd3 47%, #1e70d9 54%, #2476dc 60%, #297ae0 65%, #3482e3 77%, #3786e5 79%, #428ee9 90%, #4791eb 100%);
+  border-radius: 6px 6px 0 0;
 }
 
-.avatar {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--titlebar-text);
-  background: rgba(255, 255, 255, 0.22);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 6px;
+[data-theme="dark"] .start-menu-header {
+  background: var(--titlebar);
 }
 
-.menu-id {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.3;
+.start-menu-header img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
 }
 
 .menu-name {
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 700;
+  line-height: 1.25;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.45);
 }
 
-.menu-sub {
-  font-size: 11px;
-  opacity: 0.8;
+.start-menu-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 2px solid #f28c1f;
 }
 
-.start-list {
-  margin: 6px;
-  padding: 0;
+.start-col {
+  margin: 0;
+  padding: 6px;
   list-style: none;
+}
+
+.start-col-right {
+  background: #d3e5fa;
+  border-left: 1px solid #95bdee;
+}
+
+[data-theme="dark"] .start-col-right {
+  background: #20283a;
+  border-left-color: var(--panel-border);
+}
+
+.start-sep {
+  height: 1px;
+  margin: 5px 4px;
+  background: linear-gradient(90deg, transparent, #d0d0bf, transparent);
 }
 
 .start-item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   width: 100%;
-  padding: 9px 10px;
+  min-height: 40px;
+  padding: 4px 8px;
   font-family: inherit;
   font-size: 13.5px;
+  line-height: 1.25;
   text-align: left;
   color: var(--text);
+  text-decoration: none;
   cursor: pointer;
   background: transparent;
   border: 0;
-  border-radius: 6px;
-  transition: background-color 0.1s ease, color 0.1s ease;
+  border-radius: 2px;
 }
 
-.start-item:hover {
-  color: #fff;
-  background: var(--accent);
+.start-item .icon {
+  width: 26px;
+  height: 26px;
 }
 
-[data-theme="dark"] .start-item:hover {
-  color: #0c1016;
+.start-item strong {
+  display: block;
+  font-weight: 700;
 }
 
-.start-item svg {
-  flex: none;
-  opacity: 0.85;
-}
-
-.start-menu-footer {
-  padding: 6px;
-  border-top: 1px solid var(--border);
-}
-
-#restore-all {
-  font-size: 12.5px;
+.start-item small {
+  display: block;
+  font-size: 11.5px;
   color: var(--text-muted);
 }
 
-/* ---------- Error state (shown only if data.json fails to load) ---------- */
-
-.code-block {
-  padding: 12px 14px;
-  overflow-x: auto;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  background: var(--chip-bg);
-  border: 1px solid var(--chip-border);
-  border-radius: 6px;
+.start-item:hover,
+.start-item:focus-visible {
+  color: #fff;
+  background: #316ac5;
+  outline: none;
 }
 
-.error-detail {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: #b3261e;
+.start-item:hover small,
+.start-item:focus-visible small {
+  color: #e8efff;
 }
 
-[data-theme="dark"] .error-detail {
-  color: #f0968e;
+.start-col-right .start-item {
+  font-weight: 700;
+  color: #0a246a;
+}
+
+[data-theme="dark"] .start-col-right .start-item {
+  color: var(--text);
+}
+
+.start-col-right .start-item:hover {
+  color: #fff;
+}
+
+.start-menu-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 6px 8px;
+  background: linear-gradient(180deg, #4282d6 0%, #3b85e0 3%, #418ae3 5%, #418ae3 17%, #3c87e2 21%, #3786e4 26%, #3482e3 29%, #2e7ee1 39%, #2374df 49%, #2072db 57%, #196edb 62%, #176bd8 72%, #1468d6 75%, #1165d1 83%, #0f61cb 88%);
+}
+
+[data-theme="dark"] .start-menu-footer {
+  background: var(--titlebar);
+}
+
+.start-foot-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 4px 10px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #fff;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 3px;
+}
+
+.start-foot-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.start-foot-btn .tile {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 3px;
+}
+
+.start-foot-btn .tile-orange {
+  background: linear-gradient(180deg, #f6b14a, #d96b0d);
+}
+
+.start-foot-btn .tile-blue {
+  background: linear-gradient(180deg, #6ea4f5, #2a5fc9);
 }
 
 /* ---------- Reduced motion ---------- */

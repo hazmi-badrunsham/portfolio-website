@@ -34,6 +34,10 @@
     var btn = document.getElementById('theme-toggle');
     if (holder) holder.innerHTML = theme === 'dark' ? SUN : MOON;
     if (btn) btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    var startLabel = document.getElementById('start-theme-label');
+    if (startLabel) startLabel.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#12347c' : '#245edb');
   }
 
   function init() {

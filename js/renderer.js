@@ -76,7 +76,7 @@
     var avatar = profile.avatar && profile.avatar.image
       ? '<div class="hero-avatar">' +
           '<img src="' + esc(profile.avatar.image) + '" alt="' + esc(profile.avatar.alt || 'Photo of ' + profile.name) + '"' +
-            ' loading="lazy" decoding="async" data-avatar-img>' +
+            ' loading="eager" fetchpriority="high" decoding="async" data-avatar-img>' +
         '</div>'
       : '';
 

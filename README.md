@@ -4,4 +4,4 @@ A personal window-xp-theme website to showcase projects and experiment with basi
 
 ## 🔗 Live Site
 
-[https://hazmi-badrunsham.netlify.app/](https://hazmi-badrunsham.netlify.app/)
+[https://hzmi.my/](https://hzmi.my/)

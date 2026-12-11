@@ -2,7 +2,7 @@
   "profile": {
     "name": "Hazmi Badrunsham",
     "role": "Software Engineer / Application Support Developer",
-    "tagline": "I build software, solve problems, and occasionally make things just because I want to see if I can.",
+    "tagline": "I build practical web apps, small-business websites, and integrations that make everyday work easier.",
     "location": "Kedah, Malaysia",
     "email": "hazmi.badrunsham@gmail.com",
     "github": "https://github.com/hazmi-badrunsham",
@@ -11,14 +11,14 @@
     "linkedinLabel": "linkedin.com/in/hazmi-badrunsham",
     "resume": "",
     "avatar": {
-      "image": "assets/images/mi.png",
+      "image": "assets/images/mi.jpeg",
       "alt": "Photo of Hazmi Badrunsham"
     }
   },
 
   "about": {
     "paragraphs": [
-      ""
+      "I work across application support and software development: solving day-to-day system issues, building useful tools, and connecting services through integrations."
     ]
   },
 
@@ -64,7 +64,7 @@
   "projects": [
     {
       "name": "ResitMudah",
-      "description": "A web app version of Android app ResitMudah, a receipt mangement app",
+      "description": "A web version of the ResitMudah Android app for managing digital receipts, built with SvelteKit and Firebase.",
       "tech": ["SvelteKit", "Firebase"],
       "github": "",
       "demo": "https://resit-mudah-web.vercel.app/",
